@@ -5,6 +5,7 @@ import { clsx, type ClassValue } from "clsx";
 import { twMerge } from "tailwind-merge";
 import MakroTitle from "@/components/kit/MakroTitle";
 import Media from "@/components/kit/Media";
+import SmartLink from "@/components/kit/SmartLink";
 
 const cn = (...inputs: ClassValue[]) => twMerge(clsx(inputs));
 
@@ -85,7 +86,7 @@ const FaqTrayAccordion = ({ tag, title, highlight, items, help, ariaLabel, class
                       aria-expanded={isOpen}
                       aria-controls={panelId}
                       onClick={() => setOpen(isOpen ? null : index)}
-                      className="flex w-full cursor-pointer items-start justify-between gap-6 px-[clamp(1.25rem,2.6vw,2.25rem)] py-[clamp(1.25rem,2.2vw,1.75rem)] text-left text-[length:calc(var(--text-h3)*0.75)] leading-[1.4] tracking-[-0.02em] text-balance [overflow-wrap:anywhere]"
+                      className="flex w-full cursor-pointer items-start justify-between gap-4 px-[clamp(1.125rem,2.6vw,2.25rem)] py-[clamp(1.125rem,2.2vw,1.75rem)] text-left text-[length:calc(var(--text-h3)*0.75)] leading-[1.4] tracking-[-0.02em] text-balance sm:gap-6 [overflow-wrap:anywhere]"
                     >
                       {item.title}
                       <Plus
@@ -144,9 +145,9 @@ const FaqTrayAccordion = ({ tag, title, highlight, items, help, ariaLabel, class
                   {help.title}
                 </h3>
                 {help.description && <p className="mt-3 text-[length:var(--text-body)] leading-[1.6] text-muted-foreground">{help.description}</p>}
-                <a href={help.cta.href} className="btn-primary mt-6">
+                <SmartLink href={help.cta.href} className="btn-primary mt-6 w-full sm:w-auto">
                   {help.cta.text}
-                </a>
+                </SmartLink>
               </div>
             </motion.div>
           )}

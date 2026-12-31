@@ -1,4 +1,5 @@
 import type { ReactNode } from "react";
+import SmartLink from "@/components/kit/SmartLink";
 
 export type ShopItem = {
   id?: string;
@@ -37,9 +38,9 @@ const ShopAction = ({ item, buy = false, label, className, children }: ShopActio
     );
   if (item.href)
     return (
-      <a href={item.href} aria-label={label} className={className} {...extra}>
+      <SmartLink href={item.href} aria-label={label} className={className} {...extra}>
         {children}
-      </a>
+      </SmartLink>
     );
   return buy ? null : <div className={className}>{children}</div>;
 };

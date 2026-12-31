@@ -6,6 +6,7 @@ import { useImageReady, usePreloadImages } from "@/components/kit/kitMotion";
 import MakroTitle from "@/components/kit/MakroTitle";
 import MakroNotchArrow from "@/components/kit/MakroNotchArrow";
 import { MotionMedia } from "@/components/kit/Media";
+import SmartLink from "@/components/kit/SmartLink";
 
 const cn = (...inputs: ClassValue[]) => twMerge(clsx(inputs));
 
@@ -127,9 +128,9 @@ const GalleryTiltCards = ({ tag, title, description, items, linkLabel = "Read ca
                 <WorkLi key={`${index}-${work.title}`} index={index} reduce={!!reduce}>
                   {(go) =>
                     work.href ? (
-                      <a href={work.href} className="group relative flex w-full flex-col rounded-[var(--radius-card)] bg-card p-2 text-card-foreground">
+                      <SmartLink href={work.href} className="group relative flex w-full flex-col rounded-[var(--radius-card)] bg-card p-2 text-card-foreground">
                         {body(go)}
-                      </a>
+                      </SmartLink>
                     ) : (
                       <div className="flex w-full flex-col rounded-[var(--radius-card)] bg-card p-2 text-card-foreground">{body(go)}</div>
                     )

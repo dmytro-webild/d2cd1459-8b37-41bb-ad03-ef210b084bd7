@@ -3,6 +3,7 @@ import { motion, useReducedMotion } from "motion/react";
 import { clsx, type ClassValue } from "clsx";
 import { twMerge } from "tailwind-merge";
 import MakroTitle from "@/components/kit/MakroTitle";
+import SmartLink from "@/components/kit/SmartLink";
 
 const cn = (...inputs: ClassValue[]) => twMerge(clsx(inputs));
 
@@ -97,9 +98,9 @@ const PricingTrayPlans = ({ tag, title, highlight, description, items, enterpris
                   </p>
                   {plan.period && <p className="text-[length:var(--text-small)] leading-[1.5] text-muted-foreground">{plan.period}</p>}
                 </div>
-                <a href={plan.cta.href} className={cn(plan.highlighted ? "btn-primary" : "btn-secondary bg-background text-foreground", "mt-[clamp(1.25rem,2.4vw,2rem)] w-full")}>
+                <SmartLink href={plan.cta.href} className={cn(plan.highlighted ? "btn-primary" : "btn-secondary bg-background text-foreground", "mt-[clamp(1.25rem,2.4vw,2rem)] w-full")}>
                   {plan.cta.text}
-                </a>
+                </SmartLink>
                 <ul className="mt-[clamp(1.25rem,2.4vw,2rem)] flex flex-col">
                   {plan.features.map((feature, featureIndex) => {
                     const Icon = plan.includesPrevious && featureIndex === 0 ? Check : Plus;
@@ -134,9 +135,9 @@ const PricingTrayPlans = ({ tag, title, highlight, description, items, enterpris
                   <p className="mt-3 max-w-[34em] text-[length:var(--text-body)] leading-[1.6] text-deep-foreground/70">{enterprise.description}</p>
                 )}
               </div>
-              <a href={enterprise.cta.href} className="btn-primary btn-lime btn-lg w-full shrink-0 lg:w-auto lg:min-w-[clamp(14rem,24vw,22rem)]">
+              <SmartLink href={enterprise.cta.href} className="btn-primary btn-lime btn-lg w-full shrink-0 lg:w-auto lg:min-w-[clamp(14rem,24vw,22rem)]">
                 {enterprise.cta.text}
-              </a>
+              </SmartLink>
             </motion.div>
           )}
         </div>

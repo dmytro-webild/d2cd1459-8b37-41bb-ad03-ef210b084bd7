@@ -125,7 +125,7 @@ const ContactVisitPhotoTray = ({
         <div className={cn("mt-[clamp(2.5rem,5vw,3.5rem)] grid w-full grid-cols-1 gap-[var(--gap)]", board ? "lg:grid-cols-[minmax(0,7fr)_minmax(0,6fr)]" : "max-w-[46rem]")}>
           {board && (
             <motion.div {...rise(0.2)} className="min-w-0 rounded-[var(--radius-card)] bg-card p-[clamp(0.375rem,1vw,0.75rem)] text-card-foreground lg:order-2">
-              <div className={cn("relative isolate flex h-full flex-col justify-end gap-2 overflow-hidden rounded-[var(--radius-image)] bg-deep p-[clamp(0.625rem,1.2vw,1rem)]", imageSrc && "min-h-[20rem] pt-[clamp(9rem,14vw,11rem)]")}>
+              <div className={cn("relative isolate flex h-full flex-col justify-end gap-2 overflow-hidden rounded-[var(--radius-image)] bg-deep p-[clamp(0.625rem,1.2vw,1rem)]", imageSrc && "min-h-[18rem] pt-[clamp(6.5rem,14vw,11rem)] sm:min-h-[20rem]")}>
                 {imageSrc ? (
                   <ImageScrollParallax imageSrc={imageSrc} imageAlt={imageAlt} strength={0.1} className="absolute inset-0 -z-10 aspect-auto size-full rounded-none" />
                 ) : (
