@@ -5,6 +5,7 @@ import { clsx, type ClassValue } from "clsx";
 import { twMerge } from "tailwind-merge";
 import MakroTitle from "@/components/kit/MakroTitle";
 import { MotionMedia } from "@/components/kit/Media";
+import SmartLink from "@/components/kit/SmartLink";
 
 const cn = (...inputs: ClassValue[]) => twMerge(clsx(inputs));
 
@@ -33,7 +34,7 @@ const BOARD_AT = 0.8;
 const SLOTS = [
   { place: "left-[-1.5%] top-[10%]", depth: -140 },
   { place: "right-[-1.5%] top-[34%]", depth: -70 },
-  { place: "left-[14%] bottom-[-5%] hidden sm:block", depth: -200 },
+  { place: "left-[14%] bottom-[-5%]", depth: -200 },
 ];
 
 const Spark = ({ points }: { points: number[] }) => {
@@ -53,7 +54,7 @@ const KpiCard = ({ kpi, index, progress, delay }: { kpi: Kpi; index: number; pro
   const slot = SLOTS[index];
   const y = useTransform(progress, [0, 1], [0, reduce ? 0 : slot.depth]);
   return (
-    <motion.div style={{ y }} className={cn("absolute z-10 w-[clamp(8.5rem,17vw,13.5rem)]", slot.place)}>
+    <motion.div style={{ y }} className={cn("absolute z-10 hidden w-[clamp(9rem,17vw,13.5rem)] sm:block", slot.place)}>
       <motion.div
         initial={reduce ? false : { opacity: 0, y: 32, scale: 0.94 }}
         animate={{ opacity: 1, y: 0, scale: 1 }}
@@ -93,12 +94,14 @@ const HeroBoardFrame = ({
   const appear = (y: number, delay: number) =>
     reduce ? {} : { initial: { opacity: 0, y }, animate: { opacity: 1, y: 0 }, transition: { ...spring, delay: delay + introDelay } };
 
+  const visibleKpis = kpis.slice(0, 3);
+
   return (
     <section
       ref={sectionRef}
       data-scene
       aria-label={ariaLabel ?? "Hero"}
-      className={cn("relative isolate overflow-hidden bg-background pb-[var(--section-space)] pt-[clamp(6.5rem,9vw,8.5rem)] text-foreground", className)}
+      className={cn("relative isolate overflow-hidden bg-background pb-[var(--section-space)] pt-[clamp(5.5rem,9vw,8.5rem)] text-foreground", className)}
     >
       <div className="relative mx-auto flex w-[var(--container)] flex-col items-center text-center">
         {tag && (
@@ -114,7 +117,7 @@ const HeroBoardFrame = ({
           immediate
           byLine
           delay={introDelay + 0.12}
-          className="mt-[clamp(1.25rem,2.4vw,2rem)] max-w-[12em] text-[length:var(--text-display)] leading-[1.25] tracking-[var(--heading-tracking)]"
+          className="mt-[clamp(1.25rem,2.4vw,2rem)] max-w-[12em] text-[length:var(--text-display)] leading-[1.2] tracking-[var(--heading-tracking)]"
         />
 
         {description && (
@@ -124,22 +127,22 @@ const HeroBoardFrame = ({
         )}
 
         {(primaryButton || secondaryButton) && (
-          <motion.div {...appear(48, 0.6)} className="mt-[clamp(1.75rem,3.4vw,3rem)] flex flex-wrap items-center justify-center gap-x-[1rem] gap-y-[1.25rem]">
+          <motion.div {...appear(48, 0.6)} className="mt-[clamp(1.5rem,3.4vw,3rem)] flex w-full flex-col items-center justify-center gap-3 sm:w-auto sm:flex-row sm:flex-wrap sm:gap-x-[1rem] sm:gap-y-[1.25rem]">
             {primaryButton && (
-              <a href={primaryButton.href} className="btn-primary btn-lg">
+              <SmartLink href={primaryButton.href} className="btn-primary btn-lg w-full sm:w-auto">
                 {primaryButton.text}
-              </a>
+              </SmartLink>
             )}
             {secondaryButton && (
-              <a href={secondaryButton.href} className="btn-secondary btn-lg bg-card">
+              <SmartLink href={secondaryButton.href} className="btn-secondary btn-lg w-full bg-card sm:w-auto">
                 {secondaryButton.text}
-              </a>
+              </SmartLink>
             )}
           </motion.div>
         )}
       </div>
 
-      <div className="relative mx-auto mt-[clamp(3rem,6vw,5.5rem)] w-[var(--container)]">
+      <div className="relative mx-auto mt-[clamp(2rem,6vw,5.5rem)] w-[var(--container)]">
         <motion.div
           data-hero-board
           initial={reduce ? false : { opacity: 0 }}
@@ -164,9 +167,25 @@ const HeroBoardFrame = ({
             />
           </motion.div>
         </motion.div>
-        {kpis.slice(0, 3).map((kpi, i) => (
+        {visibleKpis.map((kpi, i) => (
           <KpiCard key={`${i}-${kpi.label}`} kpi={kpi} index={i} progress={progress} delay={introDelay + BOARD_AT + 0.4 + i * 0.12} />
         ))}
+        {visibleKpis.length > 0 && (
+          <div className="mt-3 flex flex-wrap gap-2 sm:hidden">
+            {visibleKpis.map((kpi, i) => (
+              <motion.div
+                key={`m-${i}-${kpi.label}`}
+                initial={reduce ? false : { opacity: 0, y: 16 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ ...spring, delay: introDelay + BOARD_AT + 0.35 + i * 0.08 }}
+                className="flex min-w-[min(100%,5.5rem)] flex-1 flex-col justify-between gap-1 rounded-[var(--radius-image)] bg-card px-2.5 py-2.5 text-left text-card-foreground shadow-[0_0.75rem_2rem_-1rem_color-mix(in_srgb,var(--deep)_20%,transparent)]"
+              >
+                <p className="text-[0.75rem] leading-[1.3] text-muted-foreground">{kpi.label}</p>
+                <p className="whitespace-nowrap font-[family-name:var(--font-heading)] text-[length:clamp(1rem,4.4vw,1.125rem)] leading-[1.15] tracking-[var(--heading-tracking)]">{kpi.value}</p>
+              </motion.div>
+            ))}
+          </div>
+        )}
       </div>
     </section>
   );

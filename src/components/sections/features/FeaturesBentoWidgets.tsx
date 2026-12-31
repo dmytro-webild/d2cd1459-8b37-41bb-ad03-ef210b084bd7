@@ -114,7 +114,7 @@ const FeaturesBentoWidgets = ({ ariaLabel, tag, title, description, items, backg
               reduce={reduceMotion}
               variants={{ hidden: { opacity: 0, y: 72 }, shown: { opacity: 1, y: 0, transition: { ...reveal, delay: (index % 3) * 0.1 } } }}
               className={cn(
-                "relative isolate flex min-h-[22rem] flex-col items-center overflow-hidden rounded-[var(--radius-card)] bg-deep/45 p-[clamp(24px,3vw,36px)] text-center ring-1 ring-inset backdrop-blur-xl lg:min-h-0",
+                "relative isolate flex min-h-[16rem] flex-col items-center overflow-hidden rounded-[var(--radius-card)] bg-deep/45 p-[clamp(20px,3vw,36px)] text-center ring-1 ring-inset backdrop-blur-xl sm:min-h-[20rem] lg:min-h-0",
                 photo ? "text-white ring-white/10" : "text-deep-foreground ring-deep-foreground/10",
                 lgSpan[index % 4],
                 xlSpan[index % 6],
@@ -166,7 +166,7 @@ const FeaturesBentoWidgets = ({ ariaLabel, tag, title, description, items, backg
                     <motion.div
                       key={rowIndex}
                       variants={{ hidden: { opacity: 0, y: 24 }, shown: { opacity: 1, y: 0, transition: { ...small, delay: 0.3 + rowIndex * 0.1 } } }}
-                      className="flex items-center justify-between gap-[16px] rounded-[var(--radius-image)] bg-card px-[16px] py-[14px] text-left text-card-foreground"
+                      className="flex flex-wrap items-center justify-between gap-2.5 rounded-[var(--radius-image)] bg-card px-3.5 py-3 text-left text-card-foreground sm:gap-[16px] sm:px-[16px] sm:py-[14px]"
                     >
                       <p className="min-w-0 text-[length:var(--text-body)] leading-[1.4] [overflow-wrap:anywhere]">{row.label}</p>
                       {row.value && (
@@ -178,16 +178,16 @@ const FeaturesBentoWidgets = ({ ariaLabel, tag, title, description, items, backg
                   ))}
                 </div>
               ) : pills.length > 0 ? (
-                <div className="mt-auto flex w-full flex-wrap-reverse content-start justify-center gap-[8px] pt-[36px]">
+                <div className="mt-auto flex w-full flex-wrap-reverse content-start justify-center gap-2 pt-7 sm:gap-[8px] sm:pt-[36px]">
                   {pills.map((pill, pillIndex) => (
                     <motion.p
                       key={pillIndex}
                       variants={{
-                        hidden: { opacity: 0, y: -160, rotate: tilts[pillIndex % tilts.length] * 2 },
+                        hidden: { opacity: 0, y: -120, rotate: tilts[pillIndex % tilts.length] * 1.5 },
                         shown: { opacity: 1, y: 0, rotate: tilts[pillIndex % tilts.length], transition: { ...reveal, delay: 0.1 + pillIndex * 0.05 } },
                       }}
                       className={cn(
-                        "max-w-full whitespace-nowrap rounded-full px-[18px] py-[8px] text-[length:var(--text-body-lg)] leading-[1.4]",
+                        "max-w-full whitespace-nowrap rounded-full px-3.5 py-1.5 text-[length:var(--text-small)] leading-[1.4] sm:px-[18px] sm:py-[8px] sm:text-[length:var(--text-body-lg)]",
                         photo ? "bg-white/20 text-white backdrop-blur-md" : pillIndex % 3 === 0 ? "bg-accent text-accent-foreground" : "bg-card text-card-foreground",
                       )}
                     >

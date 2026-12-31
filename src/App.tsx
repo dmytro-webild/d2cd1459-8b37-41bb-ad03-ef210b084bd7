@@ -1,6 +1,6 @@
 import { Component, lazy, Suspense, useEffect, type ErrorInfo, type ReactNode } from 'react'
-import { Routes, Route, Navigate } from 'react-router-dom'
-import { ReactLenis } from 'lenis/react'
+import { Routes, Route, Navigate, useLocation } from 'react-router-dom'
+import { ReactLenis, useLenis } from 'lenis/react'
 import { routes } from './routes'
 import Layout from './components/Layout'
 import { reportRenderStatus } from './components/kit/renderStatus'
@@ -174,12 +174,78 @@ function useExternalLinksNewTab() {
   }, [])
 }
 
+function ScrollManager() {
+  const { pathname, hash } = useLocation()
+  const lenis = useLenis()
+
+  useEffect(() => {
+    if (hash) {
+      const targetId = hash.slice(1)
+      let frame = 0
+      let timeout = 0
+      let observer: MutationObserver | null = null
+
+      const scrollToTarget = (target: HTMLElement) => {
+        frame = requestAnimationFrame(() => {
+          if (lenis) {
+            lenis.scrollTo(target, { offset: -80 })
+          } else {
+            target.scrollIntoView({ behavior: 'smooth' })
+          }
+        })
+      }
+
+      const cleanup = () => {
+        if (frame) cancelAnimationFrame(frame)
+        if (timeout) window.clearTimeout(timeout)
+        if (observer) {
+          observer.disconnect()
+          observer = null
+        }
+      }
+
+      const initialTarget = document.getElementById(targetId)
+      if (initialTarget) {
+        scrollToTarget(initialTarget)
+        return cleanup
+      }
+
+      observer = new MutationObserver(() => {
+        const target = document.getElementById(targetId)
+        if (target) {
+          observer?.disconnect()
+          observer = null
+          if (timeout) {
+            window.clearTimeout(timeout)
+            timeout = 0
+          }
+          scrollToTarget(target)
+        }
+      })
+
+      observer.observe(document.body, { childList: true, subtree: true })
+      timeout = window.setTimeout(() => {
+        cleanup()
+      }, 3000)
+
+      return cleanup
+    }
+    if (lenis) {
+      lenis.scrollTo(0, { immediate: true })
+    }
+    window.scrollTo({ top: 0, left: 0, behavior: 'auto' })
+  }, [pathname, hash, lenis])
+
+  return null
+}
+
 function App() {
   useWebildSelectionBridge()
   useExternalLinksNewTab()
   useRenderProbe()
   return (
     <ReactLenis root options={{ naiveDimensions: true }}>
+      <ScrollManager />
       <RenderErrorBoundary>
         <Suspense
           fallback={

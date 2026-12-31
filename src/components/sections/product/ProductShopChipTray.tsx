@@ -52,16 +52,16 @@ const Card = ({ item, index, buyText, soldOutText }: { item: ShopItem; index: nu
       initial={reduce ? false : { opacity: 0, y: 48 }}
       animate={inView ? { opacity: 1, y: 0 } : undefined}
       transition={{ ...SPRING, delay }}
-      className="grid h-full w-full grid-cols-[8.5rem_minmax(0,1fr)] grid-rows-[1fr_auto] gap-x-3 gap-y-2 rounded-[var(--radius-card)] bg-card p-2 text-card-foreground sm:flex sm:flex-col sm:gap-0"
+      className="flex h-full w-full flex-col rounded-[var(--radius-card)] bg-card p-2 text-card-foreground"
     >
       <ShopAction item={item} className="block w-full self-start">
-        <div data-wash-frame="" className="relative isolate aspect-square overflow-hidden rounded-[calc(var(--radius-card)-0.5rem)] sm:aspect-[6/5]">
+        <div data-wash-frame="" className="relative isolate aspect-[4/3] overflow-hidden rounded-[calc(var(--radius-card)-0.5rem)] sm:aspect-[6/5]">
           <div
             aria-hidden="true"
             className="absolute inset-0 -z-1 bg-[radial-gradient(80%_75%_at_12%_8%,color-mix(in_srgb,var(--card)_75%,transparent),transparent),radial-gradient(70%_65%_at_92%_100%,color-mix(in_srgb,var(--accent)_45%,transparent),transparent)]"
           />
           {item.imageSrc && (
-            <div className="absolute inset-2 overflow-hidden rounded-[calc(var(--radius-image)*0.75)] shadow-[0_1.5rem_3rem_-1.5rem_color-mix(in_srgb,var(--deep)_45%,transparent)] sm:inset-[clamp(1rem,7%,1.75rem)] sm:rounded-[var(--radius-image)]">
+            <div className="absolute inset-[clamp(0.75rem,6%,1.75rem)] overflow-hidden rounded-[var(--radius-image)] shadow-[0_1.5rem_3rem_-1.5rem_color-mix(in_srgb,var(--deep)_45%,transparent)]">
               <MotionMedia
                 src={item.imageSrc}
                 alt={item.imageAlt ?? item.name}
@@ -76,11 +76,11 @@ const Card = ({ item, index, buyText, soldOutText }: { item: ShopItem; index: nu
           )}
         </div>
       </ShopAction>
-      <div className="min-w-0 py-2 pr-2 sm:flex-1 sm:px-[clamp(0.75rem,1.4vw,1rem)] sm:pb-[clamp(1rem,1.8vw,1.5rem)] sm:pt-[clamp(1rem,1.8vw,1.5rem)]">
-        <h3 className="text-[length:calc(var(--text-h3)*0.7)] leading-[1.35] tracking-[-0.02em] text-balance [overflow-wrap:anywhere]">{item.name}</h3>
+      <div className="flex-1 min-w-0 px-[clamp(0.625rem,1.4vw,1rem)] pb-[clamp(0.875rem,1.8vw,1.5rem)] pt-[clamp(1rem,1.8vw,1.5rem)]">
+        <h3 className="text-[length:calc(var(--text-h3)*0.75)] leading-[1.35] tracking-[-0.02em] text-balance [overflow-wrap:anywhere]">{item.name}</h3>
         {item.description && <p className="mt-1.5 text-[length:var(--text-body)] leading-[1.5] text-muted-foreground [overflow-wrap:anywhere]">{item.description}</p>}
       </div>
-      <div className="col-span-2 flex flex-wrap items-center gap-1 rounded-[calc(var(--radius-card)-0.5rem)] bg-background p-1 text-foreground">
+      <div className="flex flex-wrap items-center gap-1 rounded-[calc(var(--radius-card)-0.5rem)] bg-background p-1 text-foreground">
         <p className="flex min-h-12 grow-[999] flex-wrap items-center gap-x-2 whitespace-nowrap px-3 text-[length:calc(var(--text-h3)*0.75)] leading-[1.2] tracking-[-0.03em] tabular-nums">
           {item.price}
           {item.compareAtPrice && <s className="text-[length:var(--text-small)] tracking-normal text-muted-foreground">{item.compareAtPrice}</s>}
